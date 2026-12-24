@@ -2,6 +2,22 @@
 
 Ez egy teljes, futtatható Java 17+ asztali alkalmazás (Swing + FlatLaf + SQLite + Jsoup) magyar állampapírok követésére.
 
+## Képernyőképek
+
+A képek az alkalmazás demóadataival készültek.
+
+### Portfólió összegzés
+![Portfólió összegzés](screenshots/overview.png)
+
+### Portfólió összetétele
+![Portfólió összetétele](screenshots/composition.png)
+
+### Kamat- és lejárati naptár
+![Kamat- és lejárati naptár](screenshots/calendar.png)
+
+### Vásárolható állampapírok
+![Vásárolható állampapírok](screenshots/offers.png)
+
 ## Mit tartalmaz?
 - **SQLite adatbázis (`portfolio.db`):** Automatikusan létrejön az első indításkor; az adatbázis elérési útja teszteléskor külön is megadható.
 - **Első indítás:** Ha az alapértelmezett `portfolio.db` még nem létezik, a program valós sorozatokat (FixMÁP 2029/Q2, BMÁP 2032/R1, PMÁP 2036/I1 és EMÁP 2029/U_EUR) és kamatperiódusokat tartalmazó demo állományt hoz létre, állandó demo figyelmeztetést jelenít meg, és induláskor megmutatja a saját portfólió importálásának lépéseit. A korábbi demo-adatbázisok egyszer frissülnek ezekre a sorozatokra.
