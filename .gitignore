@@ -1,0 +1,19 @@
+target/
+
+# Local portfolio data and SQLite sidecar files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# IDE and machine-specific files
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+
+# Local environment and logs
+.env
+.env.*
+*.log
