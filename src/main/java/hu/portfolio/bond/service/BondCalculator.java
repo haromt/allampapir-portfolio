@@ -81,7 +81,7 @@ public class BondCalculator {
         	);
     }
 
-    private static BigDecimal calculateAccruedInterest(
+    public static BigDecimal calculateAccruedInterest(
             BigDecimal principal,
             BigDecimal annualRate,
             LocalDate startDate,

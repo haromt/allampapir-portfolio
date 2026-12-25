@@ -72,6 +72,7 @@ public class MainFrame extends JFrame {
     private final PortfolioCompositionPanel portfolioCompositionPanel;
     private final CashFlowCalendarPanel cashFlowCalendarPanel;
     private final ReinvestmentPlannerPanel reinvestmentPlannerPanel;
+    private final BondSwitchCalculatorPanel bondSwitchCalculatorPanel;
     private final PurchasableSecuritiesPanel purchasableSecuritiesPanel;
     private final JTabbedPane portfolioCurrencyTabs;
     private final JSlider forecastSlider = new JSlider(0, 120, 0);
@@ -119,6 +120,7 @@ public class MainFrame extends JFrame {
         portfolioCompositionPanel = new PortfolioCompositionPanel();
         cashFlowCalendarPanel = new CashFlowCalendarPanel();
         reinvestmentPlannerPanel = new ReinvestmentPlannerPanel();
+        bondSwitchCalculatorPanel = new BondSwitchCalculatorPanel();
 
         JPanel portfolioPanel = new JPanel(new BorderLayout(8, 8));
         portfolioPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -218,6 +220,7 @@ public class MainFrame extends JFrame {
         tabs.addTab("Portfólió összetétele", portfolioCompositionPanel);
         tabs.addTab("Kamat- és lejárati naptár", cashFlowCalendarPanel);
         tabs.addTab("Újrabefektetési terv", reinvestmentPlannerPanel);
+        tabs.addTab("Csere-kalkulátor", bondSwitchCalculatorPanel);
         tabs.addTab("Vásárolható állampapírok", purchasableSecuritiesPanel);
         tabs.addChangeListener(e -> {
             if (tabs.getSelectedComponent() == portfolioCompositionPanel) {
@@ -401,11 +404,11 @@ public class MainFrame extends JFrame {
         }
 
         for (Security s : securities) {
+            List<CouponPeriod> periods = db.getPeriodsForIsin(s.isin());
+            periodsByIsin.put(s.isin(), periods);
             BigDecimal held = BondCalculator.calculateHeldFaceValue(transactions, s.isin(), today);
             if (held.compareTo(BigDecimal.ZERO) <= 0) continue;
 
-            List<CouponPeriod> periods = db.getPeriodsForIsin(s.isin());
-            periodsByIsin.put(s.isin(), periods);
             List<CouponPeriod> calculationPeriods = CouponPeriodResolver
                     .resolveCurrentPeriod(s, periods, null, today)
                     .map(List::of)
@@ -473,6 +476,9 @@ public class MainFrame extends JFrame {
                 today.plusMonths(36)
         );
         reinvestmentPlannerPanel.updateForecast(reinvestmentForecast, today);
+        bondSwitchCalculatorPanel.updateData(
+                forecastSecurities, compositionPositions, forecastPeriodsByIsin, today
+        );
         updateFutureForecast();
     }
 
